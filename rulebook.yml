@@ -7,7 +7,7 @@
         port: 8000  # Ensure this port is open on your EDA firewall
   rules:
     - name: Handle High CPU Alert
-      condition: event.alert.labels.alertname == "HighCPUUsage" and event.alert.status == "firing"
+      condition: event.alert.labels.alertname == "DeviceCPUCritical" and event.alert.status == "firing"
       action:
         run_job_template:
           name: "Remediate CPU Issues"
